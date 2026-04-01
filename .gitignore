@@ -1,0 +1,42 @@
+# User-requested
+docs/
+
+# IDE / agent (not product code)
+.cursor/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Dependencies & build output
+backend/vendor/
+frontend/node_modules/
+frontend/dist/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+frontend/.env.*
+
+# Laravel runtime / caches
+backend/storage/logs/
+backend/storage/framework/cache/
+backend/storage/framework/sessions/
+backend/storage/framework/views/
+backend/storage/pail/
+backend/bootstrap/cache/*.php
+backend/.phpunit.result.cache
+backend/.phpunit.cache/
+backend/public/hot
+backend/public/storage
+
+# Node / tooling
+*.log
+npm-debug.log*
+coverage/
+
+# History build helper (never commit)
+scripts/.history-build/
