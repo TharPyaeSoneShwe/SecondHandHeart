@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EmailVerificationController;
+use App\Http\Controllers\ListingController;
+use App\Http\Controllers\ListingSoldController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -20,4 +22,15 @@ Route::middleware('auth.token')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::put('/profile', [ProfileController::class, 'update']);
+
+    Route::post('/listings', [ListingController::class, 'store']);
+    Route::get('/my/listings', [ListingController::class, 'mine']);
+    Route::get('/my/listings/{id}', [ListingController::class, 'showMine']);
+    Route::put('/listings/{id}', [ListingController::class, 'update']);
+    Route::delete('/listings/{id}', [ListingController::class, 'destroy']);
+    Route::post('/listings/{id}/confirm-sold', [ListingSoldController::class, 'store']);
+    Route::post('/listings/{id}/mark-buy-now-sold', [ListingSoldController::class, 'buyNowSold']);
 });
+
+Route::get('/listings', [ListingController::class, 'index']);
+Route::get('/listings/{id}', [ListingController::class, 'show']);

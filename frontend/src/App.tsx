@@ -4,12 +4,22 @@ import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ProfilePage } from './pages/ProfilePage'
+import { CreateListingPage } from './pages/CreateListingPage'
+import { BrowseListingDetailPage } from './pages/BrowseListingDetailPage'
+import { MyListingsPage } from './pages/MyListingsPage'
+import { EditListingPage } from './pages/EditListingPage'
+import { MyListingDetailPage } from './pages/MyListingDetailPage'
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/listings/new" element={<CreateListingPage />} />
+        <Route path="/browse/listings/:listingId" element={<BrowseListingDetailPage />} />
+        <Route path="/my/listings" element={<MyListingsPage />} />
+        <Route path="/my/listings/:listingId/edit" element={<EditListingPage />} />
+        <Route path="/my/listings/:listingId" element={<MyListingDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/profile" element={<ProfilePage />} />

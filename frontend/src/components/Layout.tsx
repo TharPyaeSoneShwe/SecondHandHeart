@@ -15,7 +15,28 @@ export function Layout() {
           <Link className="navbar-brand" to="/">
             <span className="fw-semibold">Secondhand</span> Heart
           </Link>
-          <div className="ms-auto d-flex gap-2">
+          <ul className="navbar-nav me-auto">
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/">
+                Home
+              </NavLink>
+            </li>
+            {authed ? (
+              <>
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/my/listings">
+                    My listings
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/listings/new">
+                    New listing
+                  </NavLink>
+                </li>
+              </>
+            ) : null}
+          </ul>
+          <div className="d-flex gap-2">
             {authed ? (
               <>
                 <NavLink className="btn btn-outline-light btn-sm" to="/profile">
@@ -48,11 +69,6 @@ export function Layout() {
       <main className="container flex-grow-1 py-4">
         <Outlet />
       </main>
-      <footer className="border-top py-3">
-        <div className="container text-muted small">
-          {me ? `Signed in as ${me.email}` : 'Not signed in'}
-        </div>
-      </footer>
     </div>
   )
 }
