@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AuctionController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ListingSoldController;
+use App\Http\Controllers\MyAuctionsController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -30,7 +32,13 @@ Route::middleware('auth.token')->group(function () {
     Route::delete('/listings/{id}', [ListingController::class, 'destroy']);
     Route::post('/listings/{id}/confirm-sold', [ListingSoldController::class, 'store']);
     Route::post('/listings/{id}/mark-buy-now-sold', [ListingSoldController::class, 'buyNowSold']);
+
+    Route::post('/auctions', [AuctionController::class, 'store']);
+    Route::get('/my/auctions', [MyAuctionsController::class, 'index']);
 });
 
 Route::get('/listings', [ListingController::class, 'index']);
 Route::get('/listings/{id}', [ListingController::class, 'show']);
+
+Route::get('/auctions', [AuctionController::class, 'index']);
+Route::get('/auctions/{id}', [AuctionController::class, 'show']);

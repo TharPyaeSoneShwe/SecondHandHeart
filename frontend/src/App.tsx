@@ -9,6 +9,10 @@ import { BrowseListingDetailPage } from './pages/BrowseListingDetailPage'
 import { MyListingsPage } from './pages/MyListingsPage'
 import { EditListingPage } from './pages/EditListingPage'
 import { MyListingDetailPage } from './pages/MyListingDetailPage'
+import { CreateAuctionPage } from './pages/CreateAuctionPage'
+import { AuctionsPage } from './pages/AuctionsPage'
+import { BrowseAuctionDetailPage } from './pages/BrowseAuctionDetailPage'
+import { MyAuctionsPage } from './pages/MyAuctionsPage'
 
 function App() {
   return (
@@ -20,6 +24,10 @@ function App() {
         <Route path="/my/listings" element={<MyListingsPage />} />
         <Route path="/my/listings/:listingId/edit" element={<EditListingPage />} />
         <Route path="/my/listings/:listingId" element={<MyListingDetailPage />} />
+        <Route path="/auctions/new" element={<CreateAuctionPage />} />
+        <Route path="/auctions" element={<AuctionsPage />} />
+        <Route path="/browse/auctions/:auctionId" element={<BrowseAuctionDetailPage />} />
+        <Route path="/my/auctions" element={<MyAuctionsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/profile" element={<ProfilePage />} />
