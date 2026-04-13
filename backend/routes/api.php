@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuctionController;
+use App\Http\Controllers\BidController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ListingSoldController;
+use App\Http\Controllers\MyActivityController;
 use App\Http\Controllers\MyAuctionsController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProfileController;
@@ -35,6 +37,10 @@ Route::middleware('auth.token')->group(function () {
 
     Route::post('/auctions', [AuctionController::class, 'store']);
     Route::get('/my/auctions', [MyAuctionsController::class, 'index']);
+    Route::get('/my/bids', [MyActivityController::class, 'bids']);
+    Route::get('/my/wins', [MyActivityController::class, 'wins']);
+
+    Route::post('/auctions/{id}/bids', [BidController::class, 'store']);
 });
 
 Route::get('/listings', [ListingController::class, 'index']);
@@ -42,3 +48,4 @@ Route::get('/listings/{id}', [ListingController::class, 'show']);
 
 Route::get('/auctions', [AuctionController::class, 'index']);
 Route::get('/auctions/{id}', [AuctionController::class, 'show']);
+Route::get('/auctions/{id}/bids', [BidController::class, 'index']);
