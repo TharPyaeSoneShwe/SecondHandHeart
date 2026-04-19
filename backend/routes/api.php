@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AuctionContactController;
 use App\Http\Controllers\AuctionController;
 use App\Http\Controllers\BidController;
 use App\Http\Controllers\EmailVerificationController;
+use App\Http\Controllers\ListingContactController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ListingSoldController;
 use App\Http\Controllers\MyActivityController;
@@ -32,6 +34,7 @@ Route::middleware('auth.token')->group(function () {
     Route::get('/my/listings/{id}', [ListingController::class, 'showMine']);
     Route::put('/listings/{id}', [ListingController::class, 'update']);
     Route::delete('/listings/{id}', [ListingController::class, 'destroy']);
+    Route::get('/listings/{id}/contact', [ListingContactController::class, 'show']);
     Route::post('/listings/{id}/confirm-sold', [ListingSoldController::class, 'store']);
     Route::post('/listings/{id}/mark-buy-now-sold', [ListingSoldController::class, 'buyNowSold']);
 
@@ -41,6 +44,7 @@ Route::middleware('auth.token')->group(function () {
     Route::get('/my/wins', [MyActivityController::class, 'wins']);
 
     Route::post('/auctions/{id}/bids', [BidController::class, 'store']);
+    Route::get('/auctions/{id}/contact', [AuctionContactController::class, 'show']);
 });
 
 Route::get('/listings', [ListingController::class, 'index']);
