@@ -10,6 +10,7 @@ use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ListingSoldController;
 use App\Http\Controllers\MyActivityController;
 use App\Http\Controllers\MyAuctionsController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,7 @@ Route::middleware('auth.token')->group(function () {
     Route::put('/listings/{id}', [ListingController::class, 'update']);
     Route::delete('/listings/{id}', [ListingController::class, 'destroy']);
     Route::get('/listings/{id}/contact', [ListingContactController::class, 'show']);
+    Route::post('/listings/{id}/reports', [\App\Http\Controllers\ReportController::class, 'store']);
     Route::post('/listings/{id}/confirm-sold', [ListingSoldController::class, 'store']);
     Route::post('/listings/{id}/mark-buy-now-sold', [ListingSoldController::class, 'buyNowSold']);
 
@@ -45,6 +47,28 @@ Route::middleware('auth.token')->group(function () {
 
     Route::post('/auctions/{id}/bids', [BidController::class, 'store']);
     Route::get('/auctions/{id}/contact', [AuctionContactController::class, 'show']);
+
+    Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markRead']);
+
+    Route::middleware('admin')->prefix('/admin')->group(function () {
+        Route::get('/listings', [\App\Http\Controllers\AdminListingController::class, 'index']);
+        Route::get('/listings/{id}', [\App\Http\Controllers\AdminListingController::class, 'show']);
+        Route::get('/listings/pending', [\App\Http\Controllers\AdminListingController::class, 'pending']);
+        Route::put('/listings/{id}/approve', [\App\Http\Controllers\AdminListingController::class, 'approve']);
+        Route::delete('/listings/{id}', [\App\Http\Controllers\AdminListingController::class, 'remove']);
+        Route::put('/listings/{id}', [\App\Http\Controllers\AdminListingController::class, 'update']);
+
+        Route::get('/users', [\App\Http\Controllers\AdminUserController::class, 'index']);
+        Route::put('/users/{id}/role', [\App\Http\Controllers\AdminUserController::class, 'setRole']);
+        Route::put('/users/{id}/ban', [\App\Http\Controllers\AdminUserController::class, 'setBan']);
+
+        Route::get('/auctions', [\App\Http\Controllers\AdminAuctionController::class, 'index']);
+        Route::get('/auctions/{id}/bids', [\App\Http\Controllers\AdminAuctionController::class, 'bids']);
+
+        Route::get('/reports', [\App\Http\Controllers\AdminReportController::class, 'index']);
+        Route::put('/reports/{id}/resolve', [\App\Http\Controllers\AdminReportController::class, 'resolve']);
+    });
 });
 
 Route::get('/listings', [ListingController::class, 'index']);
