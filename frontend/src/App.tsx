@@ -5,27 +5,32 @@ import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { CreateListingPage } from './pages/CreateListingPage'
-import { BrowseListingDetailPage } from './pages/BrowseListingDetailPage'
-import { MyListingsPage } from './pages/MyListingsPage'
-import { EditListingPage } from './pages/EditListingPage'
-import { MyListingDetailPage } from './pages/MyListingDetailPage'
-import { CreateAuctionPage } from './pages/CreateAuctionPage'
+import { BrowsePage } from './pages/BrowsePage'
 import { AuctionsPage } from './pages/AuctionsPage'
+import { BrowseListingDetailPage } from './pages/BrowseListingDetailPage'
+import { MyListingDetailPage } from './pages/MyListingDetailPage'
 import { BrowseAuctionDetailPage } from './pages/BrowseAuctionDetailPage'
-import { MyAuctionsPage } from './pages/MyAuctionsPage'
 import { MyAuctionDetailPage } from './pages/MyAuctionDetailPage'
-import { MyActivityPage } from './pages/MyActivityPage'
-import { NotificationsPage } from './pages/NotificationsPage'
+import { LegacyListingRedirectPage } from './pages/LegacyListingRedirectPage'
+import { LegacyAuctionRedirectPage } from './pages/LegacyAuctionRedirectPage'
 import { AdminListingsPage } from './pages/AdminListingsPage'
 import { AdminUsersPage } from './pages/AdminUsersPage'
 import { AdminAuctionsPage } from './pages/AdminAuctionsPage'
 import { AdminReportsPage } from './pages/AdminReportsPage'
+import { MyListingsPage } from './pages/MyListingsPage'
+import { EditListingPage } from './pages/EditListingPage'
+import { MyAuctionsPage } from './pages/MyAuctionsPage'
+import { CreateAuctionPage } from './pages/CreateAuctionPage'
+import { MyActivityPage } from './pages/MyActivityPage'
+import { NotificationsPage } from './pages/NotificationsPage'
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/browse" element={<BrowsePage />} />
+        <Route path="/listings" element={<Navigate to="/browse" replace />} />
         <Route path="/listings/new" element={<CreateListingPage />} />
         <Route path="/browse/listings/:listingId" element={<BrowseListingDetailPage />} />
         <Route path="/my/listings" element={<MyListingsPage />} />
@@ -38,6 +43,8 @@ function App() {
         <Route path="/auctions" element={<AuctionsPage />} />
         <Route path="/browse/auctions/:auctionId" element={<BrowseAuctionDetailPage />} />
         <Route path="/my/auctions/:auctionId" element={<MyAuctionDetailPage />} />
+        <Route path="/listings/:listingId" element={<LegacyListingRedirectPage />} />
+        <Route path="/auctions/:auctionId" element={<LegacyAuctionRedirectPage />} />
         <Route path="/admin/listings" element={<AdminListingsPage />} />
         <Route path="/admin/users" element={<AdminUsersPage />} />
         <Route path="/admin/auctions" element={<AdminAuctionsPage />} />
